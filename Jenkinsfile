@@ -6,9 +6,14 @@ pipeline{
     }
 
     stages{
-        stage('Build & Test'){
-            steps{
+        stage('Build & Test') {
+            steps {
                 sh 'mvn clean package -DskipTests'
+            }
+        }
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar'
             }
         }
     }
